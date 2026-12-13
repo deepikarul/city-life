@@ -1,0 +1,15 @@
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.8rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--ink);
+}
+
+.page-header h1 {
+  font-size: 2.7rem;
+  font-weight: 400;
+  line-height: 1.15;
+}

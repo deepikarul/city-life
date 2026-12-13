@@ -1,20 +1,76 @@
-import express from "express"
-import mongoDB from "../db/mongoDB.js"
+import express from "express";
+import mongoDB from "../db/mongoDB.js";
+import { isAuthenticated } from "../middleware/auth.js";
+import {
+  EVENT_FIELDS,
+  sanitizeEventFields,
+  validateEvent,
+} from "../utils/eventValidation.js";
 
 const eventsRouter = express.Router();
 
-eventsRouter.get("/events", async (req, res) => {
-    console.log("Recieved request for /api/events");
+eventsRouter.use(isAuthenticated);
 
-    try {
-        const events = await mongoDB.getEvents();
-        res.json({
-            events,
-        });
-    } catch (error) {
-        console.error("Error fetching events:", error);
-        res.status(500).json({ error: "Internal Server Error"});
+const invalid = (res, errors) =>
+  res
+    .status(400)
+    .json({ error: "Please check the event details.", fields: errors });
+
+eventsRouter.get("/", async (req, res) => {
+  const events = await mongoDB.getEvents(req.user.id);
+  res.json({ events });
+});
+
+eventsRouter.post("/", async (req, res) => {
+  const fields = sanitizeEventFields(req.body);
+  const errors = validateEvent(fields);
+  if (Object.keys(errors).length > 0) {
+    return invalid(res, errors);
+  }
+
+  const event = await mongoDB.createEvent(fields);
+  res.status(201).json({ event });
+});
+
+eventsRouter.patch("/:id", async (req, res) => {
+  const existing = await mongoDB.findEvent(req.params.id);
+  if (!existing) {
+    return res.status(404).json({ error: "Event not found." });
+  }
+
+  const { saved } = req.body ?? {};
+  if (saved !== undefined && typeof saved !== "boolean") {
+    return res.status(400).json({ error: "`saved` must be true or false." });
+  }
+
+  const fields = sanitizeEventFields(req.body);
+  if (Object.keys(fields).length > 0) {
+    const current = Object.fromEntries(
+      EVENT_FIELDS.map((field) => [field, existing[field]])
+    );
+    const errors = validateEvent({ ...current, ...fields });
+    if (Object.keys(errors).length > 0) {
+      return invalid(res, errors);
     }
+  }
+
+  const event = await mongoDB.updateEvent(req.params.id, {
+    fields,
+    saved,
+    userId: req.user.id,
+  });
+  if (!event) {
+    return res.status(404).json({ error: "Event not found." });
+  }
+  res.json({ event });
+});
+
+eventsRouter.delete("/:id", async (req, res) => {
+  const deleted = await mongoDB.deleteEvent(req.params.id);
+  if (!deleted) {
+    return res.status(404).json({ error: "Event not found." });
+  }
+  res.status(204).end();
 });
 
 export default eventsRouter;

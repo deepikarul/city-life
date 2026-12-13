@@ -1,0 +1,94 @@
+.event-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 1.3rem;
+  margin-bottom: 2.4rem;
+}
+
+.event-filters__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  font-size: 1.6rem;
+}
+
+.event-filters__title {
+  margin-right: 0.2rem;
+}
+
+.event-filters__field {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.event-filters__field + .event-filters__field {
+  margin-left: 0.8rem;
+}
+
+.event-filters__date {
+  width: 8.6rem;
+  height: 2.4rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--ink);
+  border-radius: 0.3rem;
+  background: #fff;
+  font-size: 1.2rem;
+}
+
+.event-filters__date::placeholder {
+  color: var(--placeholder);
+}
+
+.event-filters__date[aria-invalid="true"] {
+  border-color: var(--danger);
+  outline: 1px solid var(--danger);
+}
+
+/* "theme:" stays beside the first line of chips, and the chips wrap in the
+   space to its right. */
+.event-filters__row--themes {
+  flex-wrap: nowrap;
+  align-items: baseline;
+}
+
+.event-filters__themes {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.event-filters__chip {
+  padding: 0.25rem 0.95rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--teal);
+  color: var(--teal-dark);
+  font-size: 1.2rem;
+}
+
+.event-filters__chip:hover {
+  filter: brightness(0.94);
+}
+
+/* A selected theme turns dark, like the "create" button in the pop-up. */
+.event-filters__chip[aria-pressed="true"] {
+  background: var(--teal-dark);
+  color: var(--teal);
+}
+
+@media (max-width: 40rem) {
+  .event-filters__row--themes {
+    flex-wrap: wrap;
+  }
+
+  .event-filters__themes {
+    flex-basis: 100%;
+  }
+}

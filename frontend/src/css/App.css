@@ -1,0 +1,6 @@
+.app-status {
+  padding: 3rem;
+  color: var(--teal-dark);
+  font-size: 1.5rem;
+  text-align: center;
+}

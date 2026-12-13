@@ -1,0 +1,123 @@
+.auth-page {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  background: var(--card-bg);
+}
+
+.auth-card {
+  width: fit-content;
+  max-width: 100%;
+  padding: 3rem 3.9rem 3.4rem;
+  background: #fff;
+}
+
+.auth-card h1 {
+  margin-bottom: 3.2rem;
+  font-size: 4.4rem;
+  font-weight: 300;
+  line-height: 1.15;
+  text-align: center;
+}
+
+/* Labels on the left (right-aligned), inputs on the right; the buttons span
+   both columns. */
+.auth-form {
+  display: grid;
+  grid-template-columns: max-content 30rem;
+  align-items: center;
+  gap: 2.6rem 1.7rem;
+}
+
+.auth-form label {
+  justify-self: end;
+  font-size: 2rem;
+  text-align: right;
+}
+
+.auth-form input {
+  width: 100%;
+  min-width: 0;
+  height: 2.5rem;
+  padding: 0 0.6rem;
+  border: 1px solid #606060;
+  border-radius: 0;
+  background: #fff;
+  font-size: 1.5rem;
+}
+
+.auth-form__error {
+  grid-column: 1 / -1;
+  color: var(--danger);
+  font-size: 1.4rem;
+  text-align: center;
+}
+
+.auth-form__submit,
+.auth-form__alternate {
+  grid-column: 1 / -1;
+  display: grid;
+  place-items: center;
+  height: 4.4rem;
+  border-radius: 0.8rem;
+  font-size: 2rem;
+}
+
+.auth-form__submit {
+  margin-top: 0.8rem;
+  border: 0;
+  background: var(--teal);
+  color: #fff;
+  box-shadow: 0 0.2rem 0.3rem rgb(0 0 0 / 0.3);
+}
+
+.auth-form__submit:hover:not(:disabled) {
+  filter: brightness(0.94);
+}
+
+.auth-form__submit:disabled {
+  opacity: 0.7;
+}
+
+.auth-form__alternate {
+  margin-top: -0.6rem;
+  border: 1px solid var(--teal-text);
+  background: #fff;
+  color: var(--teal-text);
+  text-decoration: none;
+  box-shadow: 0 0.1rem 0.25rem rgb(0 0 0 / 0.15);
+}
+
+.auth-form__alternate:hover {
+  background: var(--card-bg);
+}
+
+/* Narrow screens: labels sit above their inputs. */
+@media (max-width: 40rem) {
+  .auth-card {
+    width: 100%;
+    padding: 2rem 1.2rem 2.4rem;
+  }
+
+  .auth-card h1 {
+    font-size: 3.2rem;
+  }
+
+  .auth-form {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .auth-form label {
+    justify-self: start;
+  }
+
+  .auth-form__submit {
+    margin-top: 1rem;
+  }
+
+  .auth-form__alternate {
+    margin-top: 0;
+  }
+}

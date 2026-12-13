@@ -1,0 +1,130 @@
+.create-event-popup {
+  width: min(92vw, 62rem);
+  max-width: none;
+  padding: 0;
+  border: 0;
+  border-radius: 1.9rem;
+  background: var(--popup-bg);
+  color: var(--ink);
+}
+
+.create-event-popup::backdrop {
+  background: rgb(0 0 0 / 0.7);
+}
+
+body:has(.create-event-popup[open]) {
+  overflow: hidden;
+}
+
+.create-event-popup__form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.7rem 3rem;
+  padding: 2.8rem 3.2rem 3.2rem;
+}
+
+.create-event-popup__title {
+  grid-column: 1 / -1;
+  margin-bottom: 0.4rem;
+  font-size: 2.8rem;
+  font-weight: 400;
+}
+
+.create-event-popup__field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.7rem;
+  font-size: 1.9rem;
+}
+
+.create-event-popup__field--wide {
+  grid-column: 1 / -1;
+}
+
+.create-event-popup__field label {
+  flex: none;
+}
+
+/* Short fields: dates and times. */
+.create-event-popup__field input {
+  width: 9.8rem;
+  min-width: 0;
+  height: 2.8rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--ink);
+  border-radius: 0.35rem;
+  background: #fff;
+  font-size: 1.4rem;
+}
+
+/* Long fields: name and theme. */
+.create-event-popup__field--wide input {
+  flex: 1;
+  padding: 0 0.9rem;
+  border-radius: 0.9rem;
+  background: var(--card-bg);
+  box-shadow: 0 0.15rem 0.3rem rgb(0 0 0 / 0.35);
+  font-size: 1.5rem;
+}
+
+.create-event-popup__field input::placeholder {
+  color: var(--placeholder);
+}
+
+.create-event-popup__field input[aria-invalid="true"] {
+  border-color: var(--danger);
+  outline: 1px solid var(--danger);
+}
+
+.create-event-popup__error {
+  flex-basis: 100%;
+  color: var(--danger);
+  font-size: 1.2rem;
+}
+
+.create-event-popup__error--form {
+  grid-column: 1 / -1;
+}
+
+.create-event-popup__buttons {
+  display: flex;
+  grid-column: 1 / -1;
+  justify-content: center;
+  gap: 3.2rem;
+  margin-top: 1.2rem;
+}
+
+.create-event-popup__cancel,
+.create-event-popup__create {
+  min-width: 10.9rem;
+  height: 3.3rem;
+  border: 0;
+  border-radius: 0.5rem;
+  font-size: 1.9rem;
+}
+
+.create-event-popup__cancel {
+  background: var(--teal);
+  color: var(--teal-dark);
+}
+
+.create-event-popup__create {
+  background: var(--teal-dark);
+  color: var(--teal);
+}
+
+.create-event-popup__create:disabled {
+  opacity: 0.6;
+}
+
+@media (max-width: 40rem) {
+  .create-event-popup__form {
+    grid-template-columns: 1fr;
+    padding: 1.5rem;
+  }
+
+  .create-event-popup__field {
+    font-size: 1.5rem;
+  }
+}

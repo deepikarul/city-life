@@ -1,0 +1,19 @@
+.event-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.event-list__message {
+  padding: 1.5rem 0;
+  color: var(--teal-dark);
+  font-size: 1.3rem;
+}
+
+.event-list__message--error {
+  margin-bottom: 1rem;
+  color: var(--danger);
+}
