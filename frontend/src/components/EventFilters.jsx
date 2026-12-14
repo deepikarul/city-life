@@ -32,20 +32,6 @@ export default function EventFilters({ filters, themes, onChange }) {
         <span className="event-filters__title">filters:</span>
 
         <div className="event-filters__field">
-          <label htmlFor={beforeId}>before:</label>
-          <input
-            id={beforeId}
-            className="event-filters__date"
-            type="text"
-            autoComplete="off"
-            placeholder="MM/DD/YY"
-            value={filters.before}
-            aria-invalid={isInvalid(filters.before)}
-            onChange={setDate("before")}
-          />
-        </div>
-
-        <div className="event-filters__field">
           <label htmlFor={afterId}>after:</label>
           <input
             id={afterId}
@@ -56,6 +42,20 @@ export default function EventFilters({ filters, themes, onChange }) {
             value={filters.after}
             aria-invalid={isInvalid(filters.after)}
             onChange={setDate("after")}
+          />
+        </div>
+
+        <div className="event-filters__field">
+          <label htmlFor={beforeId}>before:</label>
+          <input
+            id={beforeId}
+            className="event-filters__date"
+            type="text"
+            autoComplete="off"
+            placeholder="MM/DD/YY"
+            value={filters.before}
+            aria-invalid={isInvalid(filters.before)}
+            onChange={setDate("before")}
           />
         </div>
       </div>
