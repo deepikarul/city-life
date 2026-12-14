@@ -28,14 +28,13 @@ async function request(path, { method = "GET", body } = {}) {
   let data = null;
   try {
     data = await response.json();
-  } catch {
-  }
+  } catch {}
 
   if (!response.ok) {
     throw new ApiError(
       data?.error ?? `Something went wrong (${response.status}).`,
       response.status,
-      data?.fields
+      data?.fields,
     );
   }
   return data;

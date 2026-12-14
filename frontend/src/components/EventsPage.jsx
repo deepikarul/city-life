@@ -8,7 +8,7 @@ import { EMPTY_FILTERS, filterEvents, uniqueThemes } from "../utils/events.js";
 import { eventShape } from "../utils/propTypes.js";
 import "../css/EventsPage.css";
 
-/** How long a newly created event stays outlined. */ 
+/** How long a newly created event stays outlined. */
 const HIGHLIGHT_MS = 4000;
 
 export default function EventsPage({
@@ -26,7 +26,7 @@ export default function EventsPage({
   const themes = useMemo(() => uniqueThemes(events), [events]);
   const visibleEvents = useMemo(
     () => filterEvents(events, filters),
-    [events, filters]
+    [events, filters],
   );
 
   useEffect(() => {

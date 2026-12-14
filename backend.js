@@ -20,15 +20,14 @@ app.use(express.json());
 
 app.use(
   session({
-    secret:
-      process.env.SESSION_SECRET || crypto.randomBytes(32).toString("hex"),
+    secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
     cookie: {
-      secure: true, /** Set to true in production with HTTPS */ 
+      secure: process.env.NODE_ENV,
       httpOnly: true,
       sameSite: "lax",
-      maxAge: 24 * 60 * 60 * 1000, 
+      maxAge: 24 * 60 * 60 * 1000,
     },
   })
 );

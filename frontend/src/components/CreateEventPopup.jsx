@@ -18,12 +18,12 @@ const FIELDS = [
   { name: "end_time", label: "end time:", placeholder: "HH:MM PM" },
 ];
 
-/** 
+/**
  *  The "create a new event" pop-up. It is a native <dialog> opened as a modal,
  * so the browser traps focus, closes it on Esc and restores focus afterwards.
  * The events page mounts it only while it is open, so every opening starts
  * with an empty form.
-*/
+ */
 export default function CreateEventPopup({ themes, onCreate, onClose }) {
   const dialogRef = useRef(null);
   const titleId = useId();
@@ -137,7 +137,7 @@ export default function CreateEventPopup({ themes, onCreate, onClose }) {
                 )}
               </div>
             );
-          }
+          },
         )}
 
         {formError && (

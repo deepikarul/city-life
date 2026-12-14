@@ -70,7 +70,7 @@ AuthForm.propTypes = {
       autoComplete: PropTypes.string,
       value: PropTypes.string.isRequired,
       onChange: PropTypes.func.isRequired,
-    })
+    }),
   ).isRequired,
   submitLabel: PropTypes.string.isRequired,
   alternateLabel: PropTypes.string.isRequired,

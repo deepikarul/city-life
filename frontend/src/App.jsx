@@ -10,7 +10,7 @@ import { fetchCurrentUser, logout } from "./utils/api.js";
 import "./css/App.css";
 
 function App() {
-  /** undefined = still asking the server who is logged in, null = nobody. */ 
+  /** undefined = still asking the server who is logged in, null = nobody. */
   const [user, setUser] = useState(undefined);
   const location = useLocation();
 

@@ -1,6 +1,6 @@
 /**
  *  Event dates are stored as "MM/DD/YYYY" and event times are stored as "HH:MM AM"
- *  Accounts for the varying formats of inputs 
+ *  Accounts for the varying formats of inputs
  */
 
 const pad = (number) => String(number).padStart(2, "0");
