@@ -2,6 +2,8 @@
 
 A web app made with Node + Express + Mongo + React (hooks). Allows users to sign up/login and find, create, and save events. 
 
+**Link** (Deployed through Render): https://city-life-qub1.onrender.com/
+
 **Author:** Deepika Arulselvan
 
 **Class Link**: https://johnguerra.co/classes/webDevelopment_online_fall_2026/index.html
@@ -13,8 +15,30 @@ A web app made with Node + Express + Mongo + React (hooks). Allows users to sign
 - Signup/login (you can use a fake email)
 - On the events page, you can scroll through events and filter through them by theme and/or date 
 - You can create new events, star events, and/delete events
-- By clicking on the star on an event, you are saving the event
+- By clicking on the star icon on an event, you are saving the event
+- By clicking on the trash can icon, you are deleting the event
 - You can see all the events you have saved on the saved page
+
+## Screenshots + GIFs of the UI
+
+Sign up page:
+![Sign up Page](/screenshots/final_signup_page.png)
+
+Login/Welcome page:
+![Login Page](/screenshots/final_welcome_page.png)
+
+Events page:
+![Events Page](/screenshots/final_events_page.png)
+
+Filtering events GIF:
+![Filtering events](/screenshots/filtering_events.gif)
+
+Saving events GIF:
+![Saving events](/screenshots/saving_events.gif)
+
+Creating an event GIF:
+
+![Creating an event](/screenshots/creating_event.gif)
 
 ## Instructions to build
 
