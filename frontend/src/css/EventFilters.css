@@ -66,10 +66,10 @@
 
 .event-filters__chip {
   padding: 0.25rem 0.95rem;
-  border: 0;
+  border: 1;
   border-radius: 999px;
-  background: var(--teal);
-  color: var(--teal-dark);
+  background: var(--white);
+  color: var(--teal);
   font-size: 1.2rem;
 }
 
@@ -79,8 +79,8 @@
 
 /* A selected theme turns dark, like the "create" button in the pop-up. */
 .event-filters__chip[aria-pressed="true"] {
-  background: var(--teal-dark);
-  color: var(--teal);
+  background: var(--teal);
+  color: var(--white);
 }
 
 @media (max-width: 40rem) {

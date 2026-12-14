@@ -96,7 +96,7 @@ export default function CreateEventPopup({ themes, onCreate, onClose }) {
         noValidate
       >
         <h2 id={titleId} className="create-event-popup__title">
-          create a new event
+          Create a new event
         </h2>
 
         {FIELDS.map(

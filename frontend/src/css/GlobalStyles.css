@@ -1,9 +1,7 @@
 :root {
-  --teal: #90d4d3; /* nav bar, pills, primary buttons */
-  --teal-text: #0b8785; /* event names, outlined buttons */
-  --teal-dark: #1d666b; /* dates, active nav link, create button */
+  --teal: #0b8785; 
   --popup-bg: #ceecec;
-  --card-bg: #fafafa;
+  --white: #fafafa;
   --star: #ffc800;
   --danger: #b3261e;
   --ink: #000;
@@ -17,7 +15,7 @@
 }
 
 html {
-  font-size: clamp(0.8rem, 1.275vw, 1.1rem);
+  font-size: clamp(0.8rem, 1.1vw, 1rem);
 }
 
 *,

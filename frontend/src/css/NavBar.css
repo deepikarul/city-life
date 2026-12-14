@@ -2,10 +2,10 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 5.4rem;
+  min-height: 3.5rem;
   padding: 0 2.6rem;
   background: var(--teal);
-  font-size: 2rem;
+  font-size: 1.6rem;
 }
 
 .nav-bar__links {
@@ -18,7 +18,7 @@
 
 .nav-bar a,
 .nav-bar__logout {
-  color: var(--ink);
+  color: var(--white);
   text-decoration: none;
 }
 
@@ -36,7 +36,7 @@
 }
 
 .nav-bar a[aria-current="page"] {
-  color: var(--teal-dark);
+  color: var(--white);
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.35rem;

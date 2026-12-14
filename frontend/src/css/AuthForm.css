@@ -3,7 +3,7 @@
   place-items: center;
   min-height: 100vh;
   padding: 2rem 1rem;
-  background: var(--card-bg);
+  background: var(--white);
 }
 
 .auth-card {
@@ -82,15 +82,15 @@
 
 .auth-form__alternate {
   margin-top: -0.6rem;
-  border: 1px solid var(--teal-text);
+  border: 1px solid var(--teal);
   background: #fff;
-  color: var(--teal-text);
+  color: var(--teal);
   text-decoration: none;
   box-shadow: 0 0.1rem 0.25rem rgb(0 0 0 / 0.15);
 }
 
 .auth-form__alternate:hover {
-  background: var(--card-bg);
+  background: var(--white);
 }
 
 /* Narrow screens: labels sit above their inputs. */

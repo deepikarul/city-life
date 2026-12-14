@@ -63,7 +63,7 @@ body:has(.create-event-popup[open]) {
   flex: 1;
   padding: 0 0.9rem;
   border-radius: 0.9rem;
-  background: var(--card-bg);
+  background: var(--white);
   box-shadow: 0 0.15rem 0.3rem rgb(0 0 0 / 0.35);
   font-size: 1.5rem;
 }
@@ -105,13 +105,13 @@ body:has(.create-event-popup[open]) {
 }
 
 .create-event-popup__cancel {
-  background: var(--teal);
+  background: var(--white);
   color: var(--teal-dark);
 }
 
 .create-event-popup__create {
   background: var(--teal-dark);
-  color: var(--teal);
+  color: var(--white);
 }
 
 .create-event-popup__create:disabled {
