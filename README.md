@@ -58,7 +58,7 @@ This was deployed publicly using Render
 
 - Environment variables: `MONGODB_DB`, `MONGODB_URI`, `NODE_ENV`, `SESSION_SECRET`
 
-- Build command: `npm install && npm install --prefix frontend && npm run build --prefix frontend`
+- Build command: `npm install && npm install --prefix frontend --include=dev && npm run build --prefix frontend`
 
 - Start command: `npm run start`
 
