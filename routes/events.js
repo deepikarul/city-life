@@ -9,19 +9,18 @@ import {
 
 const eventsRouter = express.Router();
 
-eventsRouter.use(isAuthenticated);
-
 const invalid = (res, errors) =>
   res
     .status(400)
     .json({ error: "Please check the event details.", fields: errors });
 
 eventsRouter.get("/", async (req, res) => {
-  const events = await mongoDB.getEvents(req.user.id);
+  /** Public: guests see every event, none marked as saved. */
+  const events = await mongoDB.getEvents(req.user?.id);
   res.json({ events });
 });
 
-eventsRouter.post("/", async (req, res) => {
+eventsRouter.post("/", isAuthenticated, async (req, res) => {
   const fields = sanitizeEventFields(req.body);
   const errors = validateEvent(fields);
   if (Object.keys(errors).length > 0) {
@@ -32,7 +31,7 @@ eventsRouter.post("/", async (req, res) => {
   res.status(201).json({ event });
 });
 
-eventsRouter.patch("/:id", async (req, res) => {
+eventsRouter.patch("/:id", isAuthenticated, async (req, res) => {
   const existing = await mongoDB.findEvent(req.params.id);
   if (!existing) {
     return res.status(404).json({ error: "Event not found." });
@@ -65,7 +64,7 @@ eventsRouter.patch("/:id", async (req, res) => {
   res.json({ event });
 });
 
-eventsRouter.delete("/:id", async (req, res) => {
+eventsRouter.delete("/:id", isAuthenticated, async (req, res) => {
   const deleted = await mongoDB.deleteEvent(req.params.id);
   if (!deleted) {
     return res.status(404).json({ error: "Event not found." });

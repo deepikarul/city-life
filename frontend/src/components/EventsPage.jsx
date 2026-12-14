@@ -19,6 +19,8 @@ export default function EventsPage({
   events,
   status,
   error,
+  canCreate,
+  onRequireLogin,
   onCreate,
   onToggleSaved,
   onDelete,
@@ -76,7 +78,7 @@ export default function EventsPage({
         <button
           type="button"
           className="events-page__create"
-          onClick={() => setIsCreating(true)}
+          onClick={() => (canCreate ? setIsCreating(true) : onRequireLogin())}
         >
           create a new event +
         </button>
@@ -119,6 +121,8 @@ EventsPage.propTypes = {
   events: PropTypes.arrayOf(eventShape).isRequired,
   status: PropTypes.oneOf(["loading", "ready", "error"]).isRequired,
   error: PropTypes.string.isRequired,
+  canCreate: PropTypes.bool.isRequired,
+  onRequireLogin: PropTypes.func.isRequired,
   onCreate: PropTypes.func.isRequired,
   onToggleSaved: PropTypes.func.isRequired,
   onDelete: PropTypes.func.isRequired,
