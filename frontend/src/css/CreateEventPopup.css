@@ -106,11 +106,11 @@ body:has(.create-event-popup[open]) {
 
 .create-event-popup__cancel {
   background: var(--white);
-  color: var(--teal-dark);
+  color: var(--teal);
 }
 
 .create-event-popup__create {
-  background: var(--teal-dark);
+  background: var(--teal);
   color: var(--white);
 }
 

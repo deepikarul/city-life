@@ -11,10 +11,8 @@ export default function useEvents(user, onUnauthorized) {
   const [events, setEvents] = useState([]);
   const [status, setStatus] = useState("loading");
   const [error, setError] = useState("");
-  /** undefined while we still don't know who is logged in. */
   const userId = user === undefined ? undefined : (user?.id ?? null);
 
-  /** Guests load the same list (nothing saved); it reloads on login/logout. */
   useEffect(() => {
     if (userId === undefined) {
       return undefined;

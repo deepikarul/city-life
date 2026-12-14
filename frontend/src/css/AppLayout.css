@@ -1,0 +1,11 @@
+.app-layout__content {
+  max-width: 82rem;
+  margin: 0 auto;
+  padding: 4rem 3.5rem 6rem;
+}
+
+@media (max-width: 40rem) {
+  .app-layout__content {
+    padding: 2rem 1rem 4rem;
+  }
+}

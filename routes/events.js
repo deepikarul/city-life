@@ -15,7 +15,6 @@ const invalid = (res, errors) =>
     .json({ error: "Please check the event details.", fields: errors });
 
 eventsRouter.get("/", async (req, res) => {
-  /** Public: guests see every event, none marked as saved. */
   const events = await mongoDB.getEvents(req.user?.id);
   res.json({ events });
 });

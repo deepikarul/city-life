@@ -42,7 +42,7 @@
 .event__when {
   grid-column: 1;
   margin-top: 0.6rem;
-  color: var(#111);
+  color: #111;
   font-size: 1.2rem;
 }
 
@@ -91,7 +91,7 @@
 }
 
 .event__delete {
-  color: var(#1d666b);
+  color: #1d666b;
 }
 
 .event__delete:hover {
