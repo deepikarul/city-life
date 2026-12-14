@@ -46,7 +46,7 @@ eventsRouter.patch("/:id", async (req, res) => {
   const fields = sanitizeEventFields(req.body);
   if (Object.keys(fields).length > 0) {
     const current = Object.fromEntries(
-      EVENT_FIELDS.map((field) => [field, existing[field]])
+      EVENT_FIELDS.map((field) => [field, existing[field]]),
     );
     const errors = validateEvent({ ...current, ...fields });
     if (Object.keys(errors).length > 0) {

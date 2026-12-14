@@ -4,7 +4,7 @@
 
 It can be difficult making new friends and exploring the city, especially when moving to a new place. This web app will allow users to find events and activities going on in their area. Users can make their own events that other users can attend or they can look through the events that other users and organizations are hosting. Users can also explore the city by looking through a variety of different places around them. Some examples of events include events being held at a park or holiday-themed events at restaurants. Some examples of places are restaurants and shops.
 
-## User Personas 
+## User Personas
 
 - **Lily** - A freshman who moved to a new city for college. Wants to make new friends and explore the city.
 - **Amy** - The owner of a restaurant. Wants more customers to consistently come to her restaurant.

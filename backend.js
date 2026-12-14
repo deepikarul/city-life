@@ -1,4 +1,3 @@
-import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -31,7 +30,7 @@ app.use(
       sameSite: "lax",
       maxAge: 24 * 60 * 60 * 1000,
     },
-  })
+  }),
 );
 
 app.use(passport.initialize());
@@ -48,7 +47,7 @@ app.get("*splat", (req, res) => {
   res.sendFile(path.join(FRONTEND_DIST, "index.html"));
 });
 
-app.use((error, req, res, next) => {
+app.use((error, req, res) => {
   if (error.type === "entity.parse.failed") {
     return res.status(400).json({ error: "Request body is not valid JSON." });
   }
@@ -64,7 +63,7 @@ app.listen(PORT, (startError) => {
   console.log(`Server is running on http://localhost:${PORT}`);
   if (!fs.existsSync(path.join(FRONTEND_DIST, "index.html"))) {
     console.warn(
-      "The frontend has not been built yet. Run `npm run build` inside frontend/."
+      "The frontend has not been built yet. Run `npm run build` inside frontend/.",
     );
   }
   mongoDB

@@ -14,7 +14,7 @@ const strategy = new LocalStrategy(
       const found = await mongoDB.findUserByEmail(email.trim().toLowerCase());
       const isValidPassword = await bcrypt.compare(
         password,
-        found ? found.passwordHash : DUMMY_HASH
+        found ? found.passwordHash : DUMMY_HASH,
       );
 
       if (!found || !isValidPassword) {
@@ -26,7 +26,7 @@ const strategy = new LocalStrategy(
     } catch (error) {
       return done(error);
     }
-  }
+  },
 );
 
 passport.use(strategy);
