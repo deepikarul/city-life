@@ -1,5 +1,6 @@
-import { memo, useEffect, useRef } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import PropTypes from "prop-types";
+import DeleteEventPopup from "./DeleteEventPopup.jsx";
 import { toDateTimeAttribute } from "../utils/dateTime.js";
 import { eventShape } from "../utils/propTypes.js";
 import "../css/Event.css";
@@ -15,6 +16,7 @@ function Event({ event, highlighted = false, onToggleSaved, onDelete }) {
     saved,
   } = event;
   const card = useRef(null);
+  const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
 
   useEffect(() => {
     if (highlighted) {
@@ -74,7 +76,7 @@ function Event({ event, highlighted = false, onToggleSaved, onDelete }) {
           className="event__action event__delete"
           aria-label={`Delete ${name}`}
           title="Delete this event"
-          onClick={() => onDelete(event)}
+          onClick={() => setIsConfirmingDelete(true)}
         >
           <svg
             className="event__icon"
@@ -89,6 +91,13 @@ function Event({ event, highlighted = false, onToggleSaved, onDelete }) {
           </svg>
         </button>
       </div>
+
+      {isConfirmingDelete && (
+        <DeleteEventPopup
+          onConfirm={() => onDelete(event)}
+          onClose={() => setIsConfirmingDelete(false)}
+        />
+      )}
     </article>
   );
 }

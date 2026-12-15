@@ -1,0 +1,59 @@
+.delete-event-popup {
+  width: min(90vw, 50rem);
+  max-width: none;
+  padding: 0;
+  border: 0;
+  border-radius: 1.9rem;
+  background: var(--popup-bg);
+  color: var(--ink);
+}
+
+.delete-event-popup::backdrop {
+  background: rgb(0 0 0 / 0.7);
+}
+
+body:has(.delete-event-popup[open]) {
+  overflow: hidden;
+}
+
+.delete-event-popup__form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3.6rem;
+  padding: 5rem 2rem 4.2rem;
+}
+
+.delete-event-popup__title {
+  margin: 0;
+  font-size: 2.2rem;
+}
+
+.delete-event-popup__buttons {
+  display: flex;
+  gap: 7rem;
+}
+
+.delete-event-popup__button {
+  width: 14rem;
+  height: 4rem;
+  border: 0;
+  border-radius: 0.8rem;
+  font-size: 2.2rem;
+}
+
+.delete-event-popup__cancel {
+  background: #fff;
+  color: var(--teal);
+}
+
+.delete-event-popup__confirm {
+  background: var(--teal);
+  color: var(--white);
+}
+
+@media (max-width: 40rem) {
+  .delete-event-popup__buttons {
+    gap: 2rem;
+  }
+}
