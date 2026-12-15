@@ -17,15 +17,15 @@ const app = express();
 
 app.use(express.json());
 
-//app.set("trust proxy", 1);
+app.set("trust proxy", 1);
 
 app.use(
   session({
-    secret: "gdghcjlgjkfse75lduc",
+    secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
     cookie: {
-      secure: false,
+      secure: process.env.NODE_ENV === "production",
       httpOnly: true,
       sameSite: "lax",
       maxAge: 24 * 60 * 60 * 1000,
