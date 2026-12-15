@@ -14,11 +14,13 @@
 }
 
 .auth-card h1 {
+  font-family: var(--font-title);
   margin-bottom: 3.2rem;
   font-size: 4.4rem;
   font-weight: 300;
   line-height: 1.15;
   text-align: center;
+  color: var(--teal);
 }
 
 /* Labels on the left (right-aligned), inputs on the right; the buttons span
@@ -32,7 +34,7 @@
 
 .auth-form label {
   justify-self: end;
-  font-size: 2rem;
+  font-size: 2.8rem;
   text-align: right;
 }
 
@@ -44,13 +46,13 @@
   border: 1px solid #606060;
   border-radius: 0;
   background: #fff;
-  font-size: 1.5rem;
+  font-size: 2.1rem;
 }
 
 .auth-form__error {
   grid-column: 1 / -1;
   color: var(--danger);
-  font-size: 1.4rem;
+  font-size: 1.96rem;
   text-align: center;
 }
 
@@ -61,7 +63,7 @@
   place-items: center;
   height: 4.4rem;
   border-radius: 0.8rem;
-  font-size: 2rem;
+  font-size: 2.8rem;
 }
 
 .auth-form__submit {

@@ -5,7 +5,7 @@
   min-height: 3.5rem;
   padding: 0 2.6rem;
   background: var(--teal);
-  font-size: 1.6rem;
+  font-size: 2.24rem;
 }
 
 .nav-bar__links {
@@ -45,7 +45,7 @@
 @media (max-width: 40rem) {
   .nav-bar {
     padding: 0 1rem;
-    font-size: 1.6rem;
+    font-size: 2.24rem;
   }
 
   .nav-bar__links {

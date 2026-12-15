@@ -4,6 +4,7 @@
   justify-content: center;
   gap: 1rem;
   margin: 1.5rem 0;
+  font-size: 1.9rem;
 }
 
 .pagination__arrow {
@@ -12,7 +13,7 @@
   border-radius: 0.6rem;
   background: var(--teal);
   color: #fff;
-  font-size: 1.15rem;
+  font-size: 1.61rem;
 }
 
 .pagination__arrow:hover:not(:disabled) {

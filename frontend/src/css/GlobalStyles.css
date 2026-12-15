@@ -1,5 +1,5 @@
 :root {
-  --teal: #0b8785;
+  --teal: #0a7977;
   --popup-bg: #ceecec;
   --white: #fafafa;
   --star: #ffc800;
@@ -7,9 +7,8 @@
   --ink: #000;
   --placeholder: #bfbfbf;
 
-  --font:
-    "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
-    sans-serif;
+  --font: "Dongle", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-title: "Chango", "Dongle", system-ui, sans-serif;
 
   color-scheme: light;
 }

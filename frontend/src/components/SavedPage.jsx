@@ -18,7 +18,7 @@ export default function SavedPage({
 
   return (
     <>
-      <PageHeader title="Events" />
+      <PageHeader title="Saved" />
       <EventList
         events={savedEvents}
         status={status}
