@@ -8,7 +8,7 @@ A web app made with Node + Express + Mongo + React (hooks). Allows users to sign
 
 **Class Link**: https://johnguerra.co/classes/webDevelopment_online_fall_2026/index.html
 
-**Project Objective:** Iterate over a Node + Express + Mongo + React full stack application incorporating concepts of desing, accessibility and usability. 
+**Project Objective:** Iterate over a Node + Express + Mongo + React full stack application incorporating concepts of design, accessibility and usability. 
 
 **Usability Report:** https://docs.google.com/document/d/1Y8bMkeOdTTU3MU7M0maYQxyMpYMYkl-8I07uK_zhJHs/edit?usp=sharing
 
