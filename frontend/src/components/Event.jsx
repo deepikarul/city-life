@@ -22,7 +22,7 @@ function Event({ event, highlighted = false, onToggleSaved, onDelete }) {
   useEffect(() => {
     if (highlighted) {
       const reduceMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
+        "(prefers-reduced-motion: reduce)"
       ).matches;
       card.current?.scrollIntoView({
         block: "center",

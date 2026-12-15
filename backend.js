@@ -30,7 +30,7 @@ app.use(
       sameSite: "lax",
       maxAge: 24 * 60 * 60 * 1000,
     },
-  }),
+  })
 );
 
 app.use(passport.initialize());
@@ -63,7 +63,7 @@ app.listen(PORT, (startError) => {
   console.log(`Server is running on http://localhost:${PORT}`);
   if (!fs.existsSync(path.join(FRONTEND_DIST, "index.html"))) {
     console.warn(
-      "The frontend has not been built yet. Run `npm run build` inside frontend/.",
+      "The frontend has not been built yet. Run `npm run build` inside frontend/."
     );
   }
   mongoDB

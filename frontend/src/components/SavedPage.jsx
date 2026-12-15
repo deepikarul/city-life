@@ -13,7 +13,7 @@ export default function SavedPage({
 }) {
   const savedEvents = useMemo(
     () => events.filter((event) => event.saved),
-    [events],
+    [events]
   );
 
   return (

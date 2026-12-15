@@ -49,7 +49,7 @@ function App() {
   /** Guests can browse; anything that changes data sends them to log in. */
   const goToLogin = useCallback(
     () => navigate("/login", { state: { from: location.pathname } }),
-    [navigate, location.pathname],
+    [navigate, location.pathname]
   );
   const requireLogin = (action) => (user ? action : goToLogin);
 

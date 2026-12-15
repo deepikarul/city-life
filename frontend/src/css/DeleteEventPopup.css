@@ -27,7 +27,7 @@ body:has(.delete-event-popup[open]) {
 .delete-event-popup__title {
   margin: 0;
   font-size: 3.08rem;
-  font-weight:600;
+  font-weight: 600;
 }
 
 .delete-event-popup__buttons {

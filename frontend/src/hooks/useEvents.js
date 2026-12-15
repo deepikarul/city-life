@@ -54,7 +54,7 @@ export default function useEvents(user, onUnauthorized) {
         setError(failure.message);
       }
     },
-    [onUnauthorized],
+    [onUnauthorized]
   );
 
   /** CREATE */
@@ -71,7 +71,7 @@ export default function useEvents(user, onUnauthorized) {
         throw failure;
       }
     },
-    [onUnauthorized],
+    [onUnauthorized]
   );
 
   /** UPDATE */
@@ -81,13 +81,13 @@ export default function useEvents(user, onUnauthorized) {
       try {
         const updated = await updateEvent(event._id, { saved: !event.saved });
         setEvents((current) =>
-          current.map((item) => (item._id === updated._id ? updated : item)),
+          current.map((item) => (item._id === updated._id ? updated : item))
         );
       } catch (failure) {
         handleFailure(failure);
       }
     },
-    [handleFailure],
+    [handleFailure]
   );
 
   /** DELETE */
@@ -104,7 +104,7 @@ export default function useEvents(user, onUnauthorized) {
       }
       setEvents((current) => current.filter((item) => item._id !== event._id));
     },
-    [handleFailure],
+    [handleFailure]
   );
 
   const sortedEvents = useMemo(() => sortEvents(events), [events]);

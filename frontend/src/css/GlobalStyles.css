@@ -57,6 +57,6 @@ button:disabled {
 
 /* One consistent keyboard focus ring for everything interactive. */
 :focus-visible {
-  outline: 3px solid var(--teal-dark);
+  outline: 3px solid var(--ink);
   outline-offset: 2px;
 }

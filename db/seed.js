@@ -14,7 +14,7 @@ try {
   console.log(
     inserted > 0
       ? `Seeded ${inserted} events.`
-      : "The Events collection already has data, so nothing was added.",
+      : "The Events collection already has data, so nothing was added."
   );
 } finally {
   await mongoDB.close();

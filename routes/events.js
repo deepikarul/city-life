@@ -52,7 +52,7 @@ eventsRouter.patch("/:id", isAuthenticated, async (req, res) => {
         .json({ error: "You can only edit events you created." });
     }
     const current = Object.fromEntries(
-      EVENT_FIELDS.map((field) => [field, existing[field]]),
+      EVENT_FIELDS.map((field) => [field, existing[field]])
     );
     const errors = validateEvent({ ...current, ...fields });
     if (Object.keys(errors).length > 0) {

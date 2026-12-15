@@ -33,7 +33,7 @@ export default function EventsPage({
   const themes = useMemo(() => uniqueThemes(events), [events]);
   const visibleEvents = useMemo(
     () => filterEvents(events, filters),
-    [events, filters],
+    [events, filters]
   );
 
   const totalPages = Math.max(1, Math.ceil(visibleEvents.length / PAGE_SIZE));
@@ -42,9 +42,9 @@ export default function EventsPage({
     () =>
       visibleEvents.slice(
         (currentPage - 1) * PAGE_SIZE,
-        currentPage * PAGE_SIZE,
+        currentPage * PAGE_SIZE
       ),
-    [visibleEvents, currentPage],
+    [visibleEvents, currentPage]
   );
 
   function handleFiltersChange(next) {

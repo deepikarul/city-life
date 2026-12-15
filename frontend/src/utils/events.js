@@ -18,7 +18,7 @@ export function sortEvents(events) {
       (a, b) =>
         a.key[0] - b.key[0] ||
         a.key[1] - b.key[1] ||
-        a.event.event_name.localeCompare(b.event.event_name),
+        a.event.event_name.localeCompare(b.event.event_name)
     )
     .map(({ event }) => event);
 }
@@ -56,5 +56,5 @@ export function filterEvents(events, { before, after, themes }) {
 
 export const uniqueThemes = (events) =>
   [...new Set(events.map((event) => event.theme))].sort((a, b) =>
-    a.localeCompare(b),
+    a.localeCompare(b)
   );

@@ -10,7 +10,7 @@ export default function EventFilters({ filters, themes, onChange }) {
   const themeLabelId = useId();
 
   const chips = [...new Set([...themes, ...filters.themes])].sort((a, b) =>
-    a.localeCompare(b),
+    a.localeCompare(b)
   );
 
   const setDate = (field) => (event) =>
