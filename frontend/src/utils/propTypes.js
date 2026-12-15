@@ -16,6 +16,7 @@ export const eventShape = PropTypes.shape({
   start_time: PropTypes.string.isRequired,
   end_time: PropTypes.string.isRequired,
   saved: PropTypes.bool.isRequired,
+  mine: PropTypes.bool.isRequired,
 });
 
 export const filtersShape = PropTypes.shape({

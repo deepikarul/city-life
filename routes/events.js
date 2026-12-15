@@ -9,6 +9,9 @@ import {
 
 const eventsRouter = express.Router();
 
+const isOwner = (event, userId) =>
+  Boolean(userId) && event.created_by === userId;
+
 const invalid = (res, errors) =>
   res
     .status(400)
@@ -26,7 +29,7 @@ eventsRouter.post("/", isAuthenticated, async (req, res) => {
     return invalid(res, errors);
   }
 
-  const event = await mongoDB.createEvent(fields);
+  const event = await mongoDB.createEvent(fields, req.user.id);
   res.status(201).json({ event });
 });
 
@@ -43,6 +46,11 @@ eventsRouter.patch("/:id", isAuthenticated, async (req, res) => {
 
   const fields = sanitizeEventFields(req.body);
   if (Object.keys(fields).length > 0) {
+    if (!isOwner(existing, req.user.id)) {
+      return res
+        .status(403)
+        .json({ error: "You can only edit events you created." });
+    }
     const current = Object.fromEntries(
       EVENT_FIELDS.map((field) => [field, existing[field]]),
     );
@@ -64,6 +72,16 @@ eventsRouter.patch("/:id", isAuthenticated, async (req, res) => {
 });
 
 eventsRouter.delete("/:id", isAuthenticated, async (req, res) => {
+  const existing = await mongoDB.findEvent(req.params.id);
+  if (!existing) {
+    return res.status(404).json({ error: "Event not found." });
+  }
+  if (!isOwner(existing, req.user.id)) {
+    return res
+      .status(403)
+      .json({ error: "You can only delete events you created." });
+  }
+
   const deleted = await mongoDB.deleteEvent(req.params.id);
   if (!deleted) {
     return res.status(404).json({ error: "Event not found." });

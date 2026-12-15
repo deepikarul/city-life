@@ -18,8 +18,12 @@ function mongoDB() {
   const users = db.collection("Users");
 
   const forUser = (event, userId) => {
-    const { saved_by: savedBy, ...rest } = event;
-    return { ...rest, saved: (savedBy ?? []).includes(userId) };
+    const { saved_by: savedBy, created_by: createdBy, ...rest } = event;
+    return {
+      ...rest,
+      saved: (savedBy ?? []).includes(userId),
+      mine: Boolean(userId) && createdBy === userId,
+    };
   };
 
   /** EVENTS */
@@ -36,9 +40,12 @@ function mongoDB() {
   };
 
   // CREATE
-  data.createEvent = async (fields) => {
-    const { insertedId } = await events.insertOne({ ...fields });
-    return { _id: insertedId, ...fields, saved: false };
+  data.createEvent = async (fields, userId) => {
+    const { insertedId } = await events.insertOne({
+      ...fields,
+      created_by: userId,
+    });
+    return { _id: insertedId, ...fields, saved: false, mine: true };
   };
 
   // UPDATE
